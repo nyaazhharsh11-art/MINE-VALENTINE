@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mine Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{
+  background:linear-gradient(135deg,#ffe6ef,#fff);
+  overflow:hidden;
+  height:100vh;
+}
+.screen{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:opacity 0.6s, transform 0.6s;
+}
+.hidden{opacity:0;pointer-events:none;transform:scale(0.95)}
+h1,h2,p{
+  font-family:'Great Vibes',cursive;
+  color:#7a1232;
+  text-align:center;
+}
+h1{font-size:3rem;margin-bottom:20px}
+.btns button{
+  margin:10px;
+  padding:14px 32px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  background:#ff7aa2;
+  color:white;
+  box-shadow:0 0 15px rgba(255,122,162,0.6);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.btns button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px rgba(255,122,162,0.9);
+}
+.heart{
+  position:absolute;
+  color:#ff6fa1;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+.gifts{
+  display:flex;
+  gap:25px;
+  margin-top:20px;
+}
+.gift{
+  width:120px;height:120px;
+  background:#ffb6c1;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  color:#7a1232;
+  cursor:pointer;
+  animation:bounce 2s infinite;
+  box-shadow:0 0 20px rgba(255,182,193,0.8);
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.bigtext{
+  font-size:2.4rem;
+  color:#7a1232;
+  text-shadow:0 0 12px gold;
+}
+.firework{
+  position:absolute;
+  font-size:25px;
+  animation:explode 1.5s ease-out forwards;
+}
+@keyframes explode{
+  0%{transform:scale(0);opacity:1}
+  100%{transform:scale(3);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="screen" id="landing">
+  <h1>Hey Valentine,<br>will you be my Valentine?</h1>
+  <div class="btns">
+    <button onclick="yes()">Yes 💗</button>
+    <button onclick="no()">No 💔</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="gifts">
+  <h1>Choose your Gift 🎁</h1>
+  <div class="gifts">
+    <div class="gift" onclick="gift1()">Gift 1</div>
+    <div class="gift" onclick="gift2()">Gift 2</div>
+    <div class="gift" onclick="gift3()">Gift 3</div>
+  </div>
+</div>
+
+<div class="screen hidden" id="message"></div>
+
+<script>
+const landing=document.getElementById("landing");
+const gifts=document.getElementById("gifts");
+const message=document.getElementById("message");
+
+function yes(){
+  landing.classList.add("hidden");
+  gifts.classList.remove("hidden");
+}
+function no(){
+  alert("You can’t be another one’s Valentine… only mine ❤️");
+}
+function gift1(){
+  showMsg("Hey my Valentine,<br>I love you forever 🌸",3000);
+}
+function gift2(){
+  showMsg(
+  "I love you, Mama.<br>Always be happy, Vishwa kutti.<br>You’re my everything — what I dreamt for and what I’m going to dream for.<br>It’s you now and it’s always you forever.<br>I love you.<br>And this will continue till my death.",
+  6000);
+}
+function gift3(){
+  message.innerHTML=
+  "<h1>Will you marry me?</h1><div class='btns'><button onclick='final()'>Yes 💍</button><button onclick='final()'>Always ❤️</button></div>";
+  gifts.classList.add("hidden");
+  message.classList.remove("hidden");
+}
+function final(){
+  message.innerHTML="<h1 class='bigtext'>Forever starts now 💖</h1>";
+  for(let i=0;i<25;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.innerHTML="💖";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1500);
+  }
+}
+function showMsg(txt,time){
+  gifts.classList.add("hidden");
+  message.innerHTML="<h2>"+txt+"</h2>";
+  message.classList.remove("hidden");
+  setTimeout(()=>{
+    message.classList.add("hidden");
+    gifts.classList.remove("hidden");
+  },time);
+}
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=15+Math.random()*20+"px";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
